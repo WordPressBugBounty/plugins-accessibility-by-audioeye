@@ -9,13 +9,13 @@
  * that starts the plugin.
  *
  * @link              www.audioeye.com
- * @since             1.2.0
+ * @since             1.3.0
  * @package           AudioEye
  *
  * @wordpress-plugin
  * Plugin Name:       Accessibility by Audioeye
  * Description:       AudioEye automatically finds and fixes common accessibility issues on your site. This plugin provides an easy way to install AudioEye's accessibility solution on WordPress.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Author:            AudioEye
  * Author URI:        www.audioeye.com
  * License:           GPL-2.0+
@@ -23,7 +23,7 @@
  * Text Domain:       audioeye
  * Domain Path:       /languages
  * Requires at least: 5.1
- * Tested up to:      6.8
+ * Tested up to:      7.1
  */
 
 // If this file is called directly, abort.
@@ -31,7 +31,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'AUDIOEYE_VERSION', '1.2.0' );
+define( 'AUDIOEYE_VERSION', '1.3.0' );
 define( 'AUDIOEYE_CDN_HOST_LEGACY', 'wsmcdn.audioeye.com' );
 define( 'AUDIOEYE_CDN_HOST_WSV3', 'wsv3cdn.audioeye-services.com' );
 

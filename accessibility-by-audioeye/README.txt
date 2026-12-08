@@ -3,8 +3,8 @@ Contributors: netopsae
 Donate link: www.audioeye.com
 Tags: accessibility, wcag, ada, compliance, monitoring
 Requires at least: 5.1
-Tested up to: 6.8
-Stable tag: 1.2.0
+Tested up to: 7.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Technology can’t do it alone. With advanced plans, AudioEye has a team of cert
 
 Note: Use of the AudioEye plugin requires an active subscription to an AudioEye Plan. See pricing [here](https://www.audioeye.com/plans-and-pricing). A link to sign up for a new account is presented during the plugin activation process. To log into an existing AudioEye account, you will need to provide your AudioEye Site ID.
 
-Script delivery (CDN): AudioEye loads the storefront script (`aem.js`) from `wsmcdn.audioeye.com` by default today. We are migrating to `wsv3cdn.audioeye-services.com`. New setups without a saved Site ID use the new host by default; sites that already had a Site ID saved before the CDN preference existed keep the legacy host until an administrator enables the new host under AudioEye → Script CDN (Advanced) after allowlisting the new URL in any Content Security Policy (`script-src`, etc.). On first run, the plugin includes an optional onboarding step that explains how to allowlist the new host in your CSP.
+Script delivery (CDN): AudioEye loads the storefront script (`aem.js`) from `wsv3cdn.audioeye-services.com` by default on every site. If your site uses a Content Security Policy, allowlist `https://wsv3cdn.audioeye-services.com` for scripts (`script-src` and any other directives your site requires for third-party scripts), otherwise the browser blocks `aem.js` and AudioEye will not load. If you need more time to update your policy, you can pin the legacy `wsmcdn.audioeye.com` host under AudioEye → Script CDN (Advanced) and re-enable the new host later. On first run, the plugin includes an optional onboarding step that explains how to allowlist the new host in your CSP.
 
 Features included in all AudioEye base plans:
 
@@ -77,12 +77,20 @@ With AudioEye, we automatically find and fix the majority of common accessibilit
 
 == Changelog ==
 
+= 1.3.0 =
+* CDN default: The storefront script (`aem.js`) now loads from `wsv3cdn.audioeye-services.com` on every site, including sites that already had a Site ID saved before the CDN preference existed. Those sites previously stayed on the legacy `wsmcdn.audioeye.com` host until an administrator opted in, which meant browser tracking-prevention lists that block `audioeye.com` could stop AudioEye from loading at all.
+* Content Security Policy: If your site restricts scripts with a Content Security Policy, allowlist `https://wsv3cdn.audioeye-services.com` (`script-src` and any other directives your site requires for third-party scripts). AudioEye will not load if your policy blocks the new host.
+* Opt out: AudioEye → Script CDN (Advanced) still lets you pin the legacy `wsmcdn.audioeye.com` host, and a preference you saved explicitly is preserved across updates.
+
 = 1.2.0 =
 * CDN migration: Documented and shipped admin guidance for moving storefront script delivery from `wsmcdn.audioeye.com` (legacy) to `wsv3cdn.audioeye-services.com`. The legacy host remains the default for existing installs until you opt in; new installs without a saved Site ID default to the new host. Use AudioEye → Script CDN (Advanced) to save your preference after updating your Content Security Policy (`script-src` and any other directives your site requires for third-party scripts).
 * Onboarding: First-run flow adds step "2. Optional: add our script host to your CSP allowlist" before you enter your Site ID, so teams can update policies before go-live.
 * Admin UI: Script CDN (Advanced) on the active settings screen is a plain section with migration copy, checkbox, and save (no accordion). CDN preference can be saved before or after entering a Site ID.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+`aem.js` now loads from `wsv3cdn.audioeye-services.com` by default on every site, not just new setups. If you use a Content Security Policy, allowlist `https://wsv3cdn.audioeye-services.com` for scripts before updating, or pin the legacy `wsmcdn.audioeye.com` host under AudioEye → Script CDN (Advanced).
 
 = 1.2.0 =
 If you use a Content Security Policy, allowlist `https://wsv3cdn.audioeye-services.com` for scripts, then open AudioEye → Script CDN (Advanced) to opt in when you are ready. Existing sites keep loading from `wsmcdn.audioeye.com` until you enable the new host.

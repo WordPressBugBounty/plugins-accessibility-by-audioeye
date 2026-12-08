@@ -25,9 +25,9 @@ $ae_cdn_allowed_html = array(
 <div class="ae-cdn-section">
 	<h2><?php esc_html_e( 'Script CDN (Advanced)', 'audioeye' ); ?></h2>
 	<div class="ae-cdn-section__body">
-		<p><?php echo wp_kses( __( '<strong>Action recommended:</strong> We\'re migrating to a new CDN domain. Your site is currently loading <code>aem.js</code> from <code>wsmcdn.audioeye.com</code>, which will eventually be retired as the default.', 'audioeye' ), $ae_cdn_allowed_html ); ?></p>
-		<p><?php echo wp_kses( __( 'To prepare, add <code>https://wsv3cdn.audioeye-services.com</code> to your <code>script-src</code> directive (and any other directives your Content Security Policy requires for scripts), then enable the new CDN below. Once enabled, <code>aem.js</code> will load from the new domain.', 'audioeye' ), $ae_cdn_allowed_html ); ?></p>
-		<p><?php esc_html_e( 'We\'ll announce the timeline before making the switch the default for all sites.', 'audioeye' ); ?></p>
+		<p><?php echo wp_kses( __( '<strong>Script host:</strong> This plugin loads <code>aem.js</code> from <code>wsv3cdn.audioeye-services.com</code> by default.', 'audioeye' ), $ae_cdn_allowed_html ); ?></p>
+		<p><?php echo wp_kses( __( 'If your site uses a Content Security Policy, it must allow <code>https://wsv3cdn.audioeye-services.com</code> in your <code>script-src</code> directive (and any other directives your policy requires for scripts). Otherwise the browser blocks <code>aem.js</code> and AudioEye will not load.', 'audioeye' ), $ae_cdn_allowed_html ); ?></p>
+		<p><?php esc_html_e( 'If you need more time to update your policy, clear the checkbox below to keep loading from the legacy host, then re-enable it once the new host is allowed.', 'audioeye' ); ?></p>
 		<form class="ae-cdn-form" method="post">
 			<input type="hidden" name="action" value="audioeye_save_cdn" />
 			<input type="hidden" name="use_wsv3_cdn" value="0" />

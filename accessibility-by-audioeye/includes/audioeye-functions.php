@@ -13,9 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Whether the storefront script should load from wsv3cdn (vs legacy wsmcdn).
  *
- * If the user has never saved a CDN preference, new setups default to WSV3 on.
- * Existing installs that already had a Site ID stored before the preference existed
- * default to legacy CDN until they opt in (explicit save).
+ * WSV3 is the default for every install, whether or not a Site ID was already
+ * stored before the preference existed. Only an explicitly saved preference of
+ * false pins a site to the legacy host, so a site whose Content Security Policy
+ * only allows audioeye.com can opt out while it updates script-src.
  *
  * @param array|null|false $config Value of the audioeye_config option.
  * @return bool
@@ -27,10 +28,6 @@ function audioeye_effective_use_wsv3_cdn( $config ) {
 
 	if ( array_key_exists( 'use_wsv3_cdn', $config ) ) {
 		return (bool) $config['use_wsv3_cdn'];
-	}
-
-	if ( ! empty( $config['site_hash'] ) ) {
-		return false;
 	}
 
 	return true;
